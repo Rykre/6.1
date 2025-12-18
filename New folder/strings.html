@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String Manipulations & Validation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Stitch String Validation Page</h1>
+        <nav>
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Enter Your Details</h2>
+        <div class="card">
+            <form id="userForm">
+                <!-- First Name -->
+                <label for="firstName">First Name:</label><br>
+                <input type="text" id="firstName" placeholder="Enter first name" required><br><br>
+
+                <!-- Last Name -->
+                <label for="lastName">Last Name:</label><br>
+                <input type="text" id="lastName" placeholder="Enter last name" required><br><br>
+
+                <!-- Zip Code -->
+                <label for="zip">Zip Code:</label><br>
+                <input type="text" id="zip" placeholder="Enter 5-digit zip code" required><br><br>
+
+                <input type="submit" value="Submit">
+            </form>
+
+            <p id="message" style="margin-top: 1rem; font-weight: bold;"></p>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2025 My Stitch-Themed Website
+    </footer>
+
+    <script>
+        const form = document.getElementById('userForm');
+        const message = document.getElementById('message');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent form submission
+
+            // Get user input
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const zip = document.getElementById('zip').value.trim();
+
+            // Combine first + last name
+            const fullName = firstName + " " + lastName;
+
+            // Validate full name length
+            if(fullName.length > 20) {
+                message.style.color = "red";
+                message.textContent = "Warning: Full name cannot exceed 20 characters!";
+                return; // Stop the program
+            }
+
+            // Validate zip code (5 digits only)
+            const zipRegex = /^\d{5}$/;
+            if(!zipRegex.test(zip)) {
+                message.style.color = "red";
+                message.textContent = "Invalid Zip Code! Must be exactly 5 digits.";
+                return; // Stop the program
+            }
+
+            // If valid, show secret message
+            message.style.color = "#3a4ca8";
+            message.textContent = `Welcome, ${fullName}! Here’s your secret Stitch message: ✨ "Ohana means family!" ✨`;
+        });
+    </script>
+</body>
+</html>

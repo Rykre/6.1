@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page - Stitch Theme</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Welcome to My Stitch-Themed Website</h1>
+        <nav>
+            <a href="meme.html">Meme Page</a>
+            <a href="game.html">Game Page</a>
+            <a href="palindrome.html">Palindrome Page</a>
+            <a href="user_input.html">User Input Page</a>
+            <a href="objectives.html">Objectives</a>
+            <a href="table.html">Table Page</a>
+            <a href="strings.html">Strings Page</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Main Landing Page</h2>
+        <p>Click the links above to navigate to different pages!</p>
+
+        <!-- Creative Meme Section -->
+        <div class="card" style="position: relative; height: 300px;">
+            <h3>Interactive Meme</h3>
+            <img id="memeImage" src="https://i.imgflip.com/4/4t0m5.jpg" alt="Funny Meme" style="width: 150px; position: absolute; top: 0; left: 0;">
+
+            <!-- Buttons -->
+            <div style="margin-top: 220px;">
+                <button id="startBtn" onclick="startMovement()">Start</button>
+                <button id="stopBtn" onclick="stopMovement()" disabled>Stop</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2025 My Stitch-Themed Website
+    </footer>
+
+    <script>
+        // Global Variables
+        let intervalId;
+        let posX = 0;
+        let posY = 0;
+        let directionX = 2;
+        let directionY = 2;
+        const meme = document.getElementById('memeImage');
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+
+        // Function to start moving the meme
+        function moveMeme() {
+            const containerWidth = meme.parentElement.clientWidth - meme.clientWidth;
+            const containerHeight = meme.parentElement.clientHeight - meme.clientHeight;
+
+            posX += directionX;
+            posY += directionY;
+
+            // Bounce off the walls
+            if(posX <= 0 || posX >= containerWidth) directionX *= -1;
+            if(posY <= 0 || posY >= containerHeight) directionY *= -1;
+
+            meme.style.left = posX + "px";
+            meme.style.top = posY + "px";
+        }
+
+        // Start button event function
+        function startMovement() {
+            startBtn.disabled = true;    // Disable Start button
+            stopBtn.disabled = false;    // Enable Stop button
+            intervalId = setInterval(moveMeme, 20); // Move meme every 20ms
+        }
+
+        // Stop button event function
+        function stopMovement() {
+            stopBtn.disabled = true;     // Disable Stop button
+            startBtn.disabled = false;   // Enable Start button
+            clearInterval(intervalId);   // Stop moving the meme
+        }
+    </script>
+</body>
+</html>
